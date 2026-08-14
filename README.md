@@ -29,7 +29,7 @@ An evidence-first contribution ledger and honest profile renderer. It refreshes
 pull-request state from GitHub, blocks unsupported merge claims, scans public
 ledgers for identity leakage, and renders profile-ready Markdown cards.
 
-`audit · refresh · render` · Python 3.9+ · zero runtime dependencies
+[`v0.1.0`](https://github.com/logarithmone1128/mergeledger/releases/tag/v0.1.0) · `audit · refresh · render` · Python 3.9+ · zero runtime dependencies
 
 ## Upstream work
 
