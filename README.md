@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="#current-focus">Focus</a> ·
+  <a href="#original-build">Original build</a> ·
   <a href="#upstream-work">Upstream work</a> ·
   <a href="#build-loop">Build loop</a>
 </p>
@@ -19,6 +20,16 @@
 - Agent-facing CLIs and collaboration workflows
 - Least-privilege permissions and privacy-safe integrations
 - Reproducible fixes backed by regression tests and review evidence
+
+## Original build
+
+### [`mergeledger`](https://github.com/logarithmone1128/mergeledger)
+
+An evidence-first contribution ledger and honest profile renderer. It refreshes
+pull-request state from GitHub, blocks unsupported merge claims, scans public
+ledgers for identity leakage, and renders profile-ready Markdown cards.
+
+`audit · refresh · render` · Python 3.9+ · zero runtime dependencies
 
 ## Upstream work
 
