@@ -7,6 +7,8 @@
       "repo": "cli",
       "number": 2353,
       "issue_number": 2352,
+      "theme": "Least privilege",
+      "stack": "Go",
       "change": "Made optional reaction enrichment obey least-privilege scope checks across four IM commands.",
       "verification": "focused, package, race, build and vet checks",
       "state": "under_review"
@@ -16,6 +18,8 @@
       "repo": "oapi-sdk-python",
       "number": 150,
       "issue_number": 141,
+      "theme": "Credential hygiene",
+      "stack": "Python",
       "change": "Prevented credential-bearing WebSocket query values from appearing in lifecycle logs.",
       "verification": "15 focused and 658 configured tests",
       "state": "under_review"
@@ -24,6 +28,8 @@
       "owner": "obsidianmd",
       "repo": "obsidian-help",
       "number": 1127,
+      "theme": "Documentation quality",
+      "stack": "Docs",
       "change": "Corrected a contribution-workflow documentation typo.",
       "verification": "diff check",
       "state": "under_review"

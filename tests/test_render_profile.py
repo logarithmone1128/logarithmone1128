@@ -35,6 +35,26 @@ class RenderProfileTests(unittest.TestCase):
             "before\n<!-- contributions:start -->\nnew\n<!-- contributions:end -->\nafter\n",
         )
 
+    def test_render_cards_exposes_theme_stack_and_evidence(self):
+        rendered = render_profile.render_cards(
+            [
+                {
+                    "owner": "example",
+                    "repo": "tool",
+                    "number": 12,
+                    "issue_number": 10,
+                    "theme": "Least privilege",
+                    "stack": "Go",
+                    "change": "Tightened an optional permission boundary.",
+                    "verification": "focused tests",
+                    "state": "under_review",
+                }
+            ]
+        )
+        self.assertIn("`01` · [`example/tool`]", rendered)
+        self.assertIn("**Least privilege** · `Go` · **Under review**", rendered)
+        self.assertIn("Evidence → [Issue #10]", rendered)
+
 
 if __name__ == "__main__":
     unittest.main()

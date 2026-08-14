@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh contribution states and render the profile README table."""
+"""Refresh contribution states and render evidence cards for the profile README."""
 
 from __future__ import annotations
 
@@ -55,19 +55,25 @@ def evidence_links(item: dict) -> str:
     return " · ".join(links)
 
 
-def render_table(items: list[dict]) -> str:
-    rows = [
-        "| Project | Change | Evidence | State |",
-        "| --- | --- | --- | --- |",
-    ]
-    for item in items:
+def render_cards(items: list[dict]) -> str:
+    cards = []
+    for index, item in enumerate(items, start=1):
         repo_url = f"https://github.com/{item['owner']}/{item['repo']}"
-        project = f"[`{item['owner']}/{item['repo']}`]({repo_url})"
         label = STATE_LABELS[item["state"]]
-        rows.append(
-            f"| {project} | {item['change']} | {evidence_links(item)} | **{label}** |"
+        cards.append(
+            "\n".join(
+                [
+                    f"### `{index:02d}` · [`{item['owner']}/{item['repo']}`]({repo_url})",
+                    "",
+                    f"**{item['theme']}** · `{item['stack']}` · **{label}**",
+                    "",
+                    item["change"],
+                    "",
+                    f"Evidence → {evidence_links(item)}",
+                ]
+            )
         )
-    return "\n".join(rows)
+    return "\n\n---\n\n".join(cards)
 
 
 def replace_section(readme: str, rendered: str) -> str:
@@ -89,7 +95,7 @@ def main() -> None:
     )
     readme = README_PATH.read_text(encoding="utf-8")
     README_PATH.write_text(
-        replace_section(readme, render_table(data["items"])), encoding="utf-8"
+        replace_section(readme, render_cards(data["items"])), encoding="utf-8"
     )
 
 

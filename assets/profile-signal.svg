@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-labelledby="title desc">
+  <title id="title">LOG public build ledger</title>
+  <desc id="desc">An animated workflow signal moving through discover, reproduce, verify, and merge.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#223047" stroke-width="1" opacity=".5"/>
+    </pattern>
+    <linearGradient id="signal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#51d6ff"/>
+      <stop offset=".52" stop-color="#7bf1a8"/>
+      <stop offset="1" stop-color="#f7c948"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    .sans{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+    .flow{stroke-dasharray:10 14;animation:travel 1.5s linear infinite}
+    .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite}
+    .pulse:nth-of-type(2){animation-delay:.35s}.pulse:nth-of-type(3){animation-delay:.7s}.pulse:nth-of-type(4){animation-delay:1.05s}
+    .scan{animation:scan 4.8s ease-in-out infinite}
+    .cursor{animation:blink 1s steps(2,end) infinite}
+    @keyframes travel{to{stroke-dashoffset:-48}}
+    @keyframes pulse{0%,100%{opacity:.5;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+    @keyframes scan{0%,100%{transform:translateX(-70px);opacity:0}15%,85%{opacity:.42}50%{transform:translateX(1120px);opacity:.18}}
+    @keyframes blink{50%{opacity:0}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <rect width="1200" height="240" rx="16" fill="#0b1220"/>
+  <rect width="1200" height="240" rx="16" fill="url(#grid)"/>
+  <rect class="scan" x="0" y="0" width="54" height="240" fill="#51d6ff"/>
+
+  <g transform="translate(46 42)">
+    <text class="mono" x="0" y="13" fill="#7bf1a8" font-size="13" font-weight="700">PUBLIC BUILD LEDGER / 2026</text>
+    <text class="sans" x="0" y="76" fill="#f7fafc" font-size="58" font-weight="800">LOG<tspan class="cursor" fill="#51d6ff">_</tspan></text>
+    <text class="sans" x="0" y="111" fill="#9dadc4" font-size="17">Small changes. Explicit boundaries. Verifiable evidence.</text>
+  </g>
+
+  <g transform="translate(532 72)">
+    <path class="flow" d="M22 47H570" fill="none" stroke="url(#signal)" stroke-width="3"/>
+    <g class="pulse"><circle cx="22" cy="47" r="8" fill="#51d6ff" filter="url(#glow)"/></g>
+    <g class="pulse"><circle cx="205" cy="47" r="8" fill="#66e6d2" filter="url(#glow)"/></g>
+    <g class="pulse"><circle cx="388" cy="47" r="8" fill="#7bf1a8" filter="url(#glow)"/></g>
+    <g class="pulse"><circle cx="570" cy="47" r="8" fill="#f7c948" filter="url(#glow)"/></g>
+    <g class="mono" fill="#c7d2e4" font-size="12" text-anchor="middle">
+      <text x="22" y="82">DISCOVER</text>
+      <text x="205" y="82">REPRODUCE</text>
+      <text x="388" y="82">VERIFY</text>
+      <text x="570" y="82">MERGE</text>
+    </g>
+    <g class="mono" fill="#61708a" font-size="10" text-anchor="middle">
+      <text x="22" y="101">01</text><text x="205" y="101">02</text><text x="388" y="101">03</text><text x="570" y="101">04</text>
+    </g>
+  </g>
+</svg>
