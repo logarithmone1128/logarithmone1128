@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-08-14",
+  "items": [
+    {
+      "owner": "larksuite",
+      "repo": "cli",
+      "number": 2353,
+      "issue_number": 2352,
+      "change": "Made optional reaction enrichment obey least-privilege scope checks across four IM commands.",
+      "verification": "focused, package, race, build and vet checks",
+      "state": "under_review"
+    },
+    {
+      "owner": "larksuite",
+      "repo": "oapi-sdk-python",
+      "number": 150,
+      "issue_number": 141,
+      "change": "Prevented credential-bearing WebSocket query values from appearing in lifecycle logs.",
+      "verification": "15 focused and 658 configured tests",
+      "state": "under_review"
+    },
+    {
+      "owner": "obsidianmd",
+      "repo": "obsidian-help",
+      "number": 1127,
+      "change": "Corrected a contribution-workflow documentation typo.",
+      "verification": "diff check",
+      "state": "under_review"
+    }
+  ]
+}
