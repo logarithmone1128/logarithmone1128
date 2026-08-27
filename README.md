@@ -9,17 +9,9 @@
 </p>
 
 <p align="center">
-  <a href="#current-focus">Focus</a> ·
   <a href="#original-build">Original build</a> ·
-  <a href="#upstream-work">Upstream work</a> ·
-  <a href="#build-loop">Build loop</a>
+  <a href="#upstream-work">Upstream work</a>
 </p>
-
-## Current focus
-
-- Agent-facing CLIs and collaboration workflows
-- Least-privilege permissions and privacy-safe integrations
-- Reproducible fixes backed by regression tests and review evidence
 
 ## Original build
 
@@ -68,12 +60,3 @@ Evidence → [PR #1127](https://github.com/obsidianmd/obsidian-help/pull/1127) �
 
 Open pull requests are shown as **Under review**. A project is described as a
 merged contribution only after the upstream repository records the merge.
-
-## Build loop
-
-```text
-DISCOVER → REPRODUCE → DEFINE THE BOUNDARY → PATCH → VERIFY → REVIEW
-```
-
-The public record is the portfolio: issues, diffs, tests, review discussions,
-and accepted changes.
